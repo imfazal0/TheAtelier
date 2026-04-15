@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+body,html,#root{
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+}
+
+@layer utilities{
+  .screen{
+  @apply w-full h-full
+  }
+  .center{
+    @apply flex items-center justify-center
+  }
+}
+
+@font-face {
+  font-family: 'ManropeExtraBold';
+  src: url('/fonts/Manrope-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
