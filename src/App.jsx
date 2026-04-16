@@ -1,3 +1,4 @@
+import CartScreen from "./components/cart/CartScreen"
 import BottomTab from "./components/common/BottomTab"
 import Header from "./components/common/Header"
 import ProductDetailsScreen from "./components/details/ProductDetailsScreen"
@@ -12,8 +13,10 @@ const App = () => {
       <Header/>
       {/* <HomeScreen/> */}
       {/* <ProductDetailsScreen/> */}
-      <LoginScreen/>
+      {/* <LoginScreen/> */}
+      <CartScreen/>
       <BottomTab/>
+      <div></div>
     </div>
   )
 }
