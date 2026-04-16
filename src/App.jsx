@@ -9,8 +9,8 @@ const App = () => {
   return (
     <div className="screen bg-[#F4F7F4] relative py-[10vh]">
       <Header/>
-      <HomeScreen/>
-      {/* <ProductDetailsScreen/> */}
+      {/* <HomeScreen/> */}
+      <ProductDetailsScreen/>
       <BottomTab/>
     </div>
   )
