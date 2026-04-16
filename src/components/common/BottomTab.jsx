@@ -27,7 +27,7 @@ const BottomTab = () => {
   return (
     <div className='w-full h-[8vh] bg-white p-1 rounded-t-2xl shadow-2xl  shadow-black  fixed bottom-0 grid grid-cols-4  gap-2'>
             {tabArr.map((item)=>(
-                <div className={`screen center flex-col text-xl  rounded-lg select-none ${thisTab===item.name && 'bg-[#E2F8EC]'}  `}  onClick={()=>(setThisTab(item.name))}>
+                <div className={`screen center flex-col text-sm  rounded-lg select-none ${thisTab===item.name && 'bg-[#E2F8EC]'}  `}  onClick={()=>(setThisTab(item.name))}>
                     {item.icon}
                     {item.name}
                 </div>

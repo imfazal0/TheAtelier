@@ -5,6 +5,7 @@ body,html{
   height: 100vh;
   padding: 0;
   margin: 0;
+  background-color: #F4F7F4;
 }
 
 #root{
@@ -19,12 +20,21 @@ body,html{
   .center{
     @apply flex items-center justify-center
   }
-
+  .default{
+    @apply bg-[#006B54] text-white font-semibold
+  }
+  
+  .default-text{
+    @apply text-[#006B54]  font-semibold
+  }
+  .bg-light{
+    @apply bg-[#E2F8EC]
+  }
   
 }
 
 @font-face {
-  font-family: 'ManropeExtraBold';
+  font-family: 'mnBold';
   src: url('/fonts/Manrope-ExtraBold.ttf') format('truetype');
   font-weight: 800;
   font-style: normal;
