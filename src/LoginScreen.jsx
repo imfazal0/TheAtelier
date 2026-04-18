@@ -1,9 +1,10 @@
 import { RiGoogleFill } from '@remixicon/react'
 import React from 'react'
 import { signUpWithGoogle } from '../firebase/handleSignIn'
+import { Navigate } from 'react-router'
 
-const LoginScreen = () => {
-  return (
+const LoginScreen = ({user}) => {
+  return  !user ? (
     <section className=' bg-white shadow-2xl p-5 '>
             <div className='text-3xl font-[mnbold] default-text  '>
                 <span>Welcome Back</span><br/>
@@ -21,7 +22,7 @@ const LoginScreen = () => {
             </div>
           
     </section>
-  )
+  ): <Navigate to='/home'/>
 }
 
 export default LoginScreen

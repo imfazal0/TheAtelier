@@ -30,6 +30,9 @@ body,html{
   .bg-light{
     @apply bg-[#E2F8EC]
   }
+  .border-default{
+    @apply border-[#006B54] border-3
+  }
   
 }
 

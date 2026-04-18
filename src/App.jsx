@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router"
 import useAuth from "../firebase/useAuth"
 import CartScreen from "./components/cart/CartScreen"
 import BottomTab from "./components/common/BottomTab"
@@ -20,7 +20,6 @@ const App = () => {
         <Header />
         <Routes>
           <Route path="/" element={<HomeScreen/>}/>
-          <Route path="/home" element={<HomeScreen/>}/>
           
           <Route element={<ProtectedRoutes user={user}/>}>
               <Route path="/cart" element={<CartScreen/>}/>
@@ -28,7 +27,8 @@ const App = () => {
               <Route path="/profile" element={<ProfileScreen user={user}/>}/>
 
           </Route>
-          <Route path="/login" element={<LoginScreen/>}/>
+          <Route path="/login" element={<LoginScreen user={user} />}/>
+          <Route path="*" element={<Navigate to='/'/>}/>
           
         </Routes>
         <BottomTab />

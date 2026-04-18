@@ -1,5 +1,4 @@
 import React from 'react'
-import UserContext from '../../context/userContext'
 import ProfileImage from './ProfileImage';
 
 const ProfileScreen = ({user}) => {
@@ -8,7 +7,7 @@ const ProfileScreen = ({user}) => {
     return (
        
             <main className='screen bg-white'>
-                <ProfileImage/>
+                <ProfileImage user={user}/>
             </main>
         
     )
