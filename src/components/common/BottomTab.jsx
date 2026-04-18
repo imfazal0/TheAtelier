@@ -1,5 +1,6 @@
 import { RiHome5Line, RiSearchLine, RiShoppingCart2Fill, RiUserFill } from '@remixicon/react'
 import React, { useState } from 'react'
+import { Link } from 'react-router'
 
 
 const BottomTab = () => {
@@ -27,7 +28,8 @@ const BottomTab = () => {
   return (
     <div className='w-full h-[8vh] bg-white p-1 rounded-t-2xl shadow-2xl  shadow-black  fixed bottom-0 grid grid-cols-4  gap-2'>
             {tabArr.map((item)=>(
-                <div className={`screen center flex-col text-sm  rounded-lg select-none ${thisTab===item.name && 'bg-[#E2F8EC]'}  `}  onClick={()=>(setThisTab(item.name))}>
+                <div key={item.name} className={` relative screen center flex-col text-sm  rounded-lg select-none ${thisTab===item.name && 'bg-[#E2F8EC]'}  `}  >
+                    <Link to={`/${item.name.toLowerCase()}`} className='z-10 screen absolute top-0 left-0 ' onClick={()=>(setThisTab(item.name))}/>
                     {item.icon}
                     {item.name}
                 </div>

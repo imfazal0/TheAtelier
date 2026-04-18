@@ -1,5 +1,6 @@
 import { RiGoogleFill } from '@remixicon/react'
 import React from 'react'
+import { signUpWithGoogle } from '../firebase/handleSignIn'
 
 const LoginScreen = () => {
   return (
@@ -10,10 +11,10 @@ const LoginScreen = () => {
                 <span className='text-xs '>by Clicking on  Login you are agree to our Terms And condition</span>
             </div>
             <div className='screen mt-4 '>
-                <div className='w-full h-[10vh]  bg-gray-200 rounded-2xl center text-2xl font-semibold gap-2 default-text' >
+                <button onClick={signUpWithGoogle} className='w-full h-[10vh]  bg-gray-200 rounded-2xl center text-2xl font-semibold gap-2 default-text' >
                     <RiGoogleFill />
                     Login With Google 
-                </div>
+                </button>
                   <div>
                 *Terms And Condition
             </div>
