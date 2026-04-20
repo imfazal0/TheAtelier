@@ -1,7 +1,7 @@
 import { onAuthStateChanged } from 'firebase/auth'
+import { doc, getDoc, serverTimestamp, setDoc} from 'firebase/firestore'
 import { useEffect, useState } from 'react'
-import { auth } from './config'
-
+import { auth, db } from './config'
 const useAuth = () => {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(true)
@@ -10,6 +10,10 @@ const useAuth = () => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser)   
             setLoading(false)
+            CreateUserService(currentUser);
+
+
+
         })
 
         return () => unsubscribe()
@@ -17,5 +21,25 @@ const useAuth = () => {
 
     return { user, loading }
 }
+
+const CreateUserService = async (user) =>{
+    const userRef = doc(db,"users", user.uid);
+    const userSnap = await getDoc(userRef);
+    if (!userSnap.exists()) {
+       await setDoc(userRef,{
+        name : user.displayName || '',
+        email : user.email,
+        photoURL : user.photoURL || '',
+        lastLogin : serverTimestamp(),
+        role : 'user'
+       })   
+    }else{
+        await setDoc(userRef,{
+            lastLogin : serverTimestamp()
+        },{merge:true})
+    }
+
+}
+
 
 export default useAuth

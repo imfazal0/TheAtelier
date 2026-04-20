@@ -5,7 +5,7 @@ import ProductGrid from './ProductGrid'
 
 const HomeScreen = () => {
   return (
-    <div className='screen pt-[10vh] px-5  gap-5'>
+    <div className='screen pt-[2vh] px-5  gap-5'>
             <Categories/>
             <Featured/>
             <ProductGrid/>

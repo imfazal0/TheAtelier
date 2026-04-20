@@ -3,7 +3,7 @@ import useAuth from '../../firebase/useAuth'
 import { Navigate, Outlet, Route, Routes } from 'react-router';
 import HomeScreen from '../components/home/HomeScreen';
 import CartScreen from '../components/cart/CartScreen';
-import LoginScreen from '../LoginScreen';
+import LoginScreen from '../components/login/LoginScreen';
 
 const ProtectedRoutes = ({user}) => {
   

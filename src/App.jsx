@@ -5,10 +5,11 @@ import BottomTab from "./components/common/BottomTab"
 import Header from "./components/common/Header"
 import ProductDetailsScreen from "./components/details/ProductDetailsScreen"
 import HomeScreen from "./components/home/HomeScreen"
-import LoginScreen from "./LoginScreen"
+import LoginScreen from "./components/login/LoginScreen"
 import ProtectedRoutes from "./routes/ProtectedRoutes"
 import ProfileScreen from "./components/profile/ProfileScreen"
 import Splash from './components/loadingSreeen/Splash'
+import SearchScreen from "./components/search/SearchScreen"
 
 
 const App = () => {
@@ -16,15 +17,16 @@ const App = () => {
 
   return loading ? <Splash/> : (
     <BrowserRouter>
-      <div className="screen bg-[#F4F7F4] relative py-[10vh]">
+      <div className="screen bg-[#F4F7F4] relative py-[8vh]">
         <Header />
         <Routes>
           <Route path="/" element={<HomeScreen/>}/>
           
           <Route element={<ProtectedRoutes user={user}/>}>
               <Route path="/cart" element={<CartScreen/>}/>
-              <Route path="/search" element={<CartScreen/>}/>
+              <Route path="/search" element={<SearchScreen/>}/>
               <Route path="/profile" element={<ProfileScreen user={user}/>}/>
+              <Route path="/product" element={<ProductDetailsScreen/>}/>
 
           </Route>
           <Route path="/login" element={<LoginScreen user={user} />}/>

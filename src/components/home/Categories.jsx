@@ -21,7 +21,7 @@ const Categories = () => {
       {
         categories.map((item) => {
           return (
-            <div className='screen  center flex-col '>
+            <div key={item.name} className='screen  center flex-col '>
                 {item.icon}
                 {item.name}
             </div>
