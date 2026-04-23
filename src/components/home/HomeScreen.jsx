@@ -9,6 +9,7 @@ const HomeScreen = () => {
             <Categories/>
             <Featured/>
             <ProductGrid/>
+           
     </div>
   )
 }

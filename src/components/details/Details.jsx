@@ -1,34 +1,22 @@
 import React from 'react'
 
-const Details = () => {
+const Details = ({specifications}) => {
     return (
         <main className='w-full center mt-5 '>
             <div className='screen default rounded-2xl p-5 text-lg'>
                 <table>
                     <thead className='border-b border-white/60'>
-                        <tr>Product Details</tr>
+                        <tr><td>Product Details</td></tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>length </td>
-                            <td> 5feet</td>
+                        {
+                        Object.keys(specifications).map((key)=>(
+                            <tr>
+                            <td>{key}</td>
+                            <td>{specifications[key]}</td>
                         </tr>
-                        <tr>
-                            <td>width</td>
-                            <td>2feet</td>
-                        </tr>
-                        <tr>
-                            <td>height</td>
-                            <td>1meter</td>
-                        </tr>
-                        <tr>
-                            <td>height</td>
-                            <td>1meter</td>
-                        </tr>
-                        <tr>
-                            <td>height</td>
-                            <td>1meter</td>
-                        </tr>
+                        ))
+                        }
                     </tbody>
                 </table>
             </div>

@@ -26,10 +26,10 @@ const App = () => {
               <Route path="/cart" element={<CartScreen/>}/>
               <Route path="/search" element={<SearchScreen/>}/>
               <Route path="/profile" element={<ProfileScreen user={user}/>}/>
-              <Route path="/product" element={<ProductDetailsScreen/>}/>
+              <Route path="/product/:id" element={<ProductDetailsScreen user={user}/>}/>
 
           </Route>
-          <Route path="/login" element={<LoginScreen user={user} />}/>
+          <Route path="/login" element={<LoginScreen />}/>
           <Route path="*" element={<Navigate to='/'/>}/>
           
         </Routes>
