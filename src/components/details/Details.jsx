@@ -10,11 +10,11 @@ const Details = ({specifications}) => {
                     </thead>
                     <tbody>
                         {
-                        Object.keys(specifications).map((key)=>(
-                            <tr>
+                        Object.keys(specifications).map((key,idx)=>(
+                            <tr key={idx}>
                             <td>{key}</td>
                             <td>{specifications[key]}</td>
-                        </tr>
+                             </tr>
                         ))
                         }
                     </tbody>

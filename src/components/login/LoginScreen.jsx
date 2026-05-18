@@ -4,6 +4,8 @@ import { signUpWithGoogle } from '../../../firebase/handleSignIn'
 import { Navigate } from 'react-router'
 
 const LoginScreen = ({user}) => {
+  
+
   return  !user ? (
    <div className='screen px-5 flex items-center'>
      <section className='  bg-white shadow-2xl p-5 rounded-2xl '>

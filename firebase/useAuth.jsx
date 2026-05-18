@@ -10,7 +10,9 @@ const useAuth = () => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser)   
             setLoading(false)
-            CreateUserService(currentUser);
+            if (user) {
+                CreateUserService(currentUser);
+            }
 
 
 
@@ -31,7 +33,8 @@ const CreateUserService = async (user) =>{
         email : user.email,
         photoURL : user.photoURL || '',
         lastLogin : serverTimestamp(),
-        role : 'user'
+        role : 'user',
+        cart : []
        })   
     }else{
         await setDoc(userRef,{

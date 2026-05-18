@@ -23,13 +23,13 @@ const App = () => {
           <Route path="/" element={<HomeScreen/>}/>
           
           <Route element={<ProtectedRoutes user={user}/>}>
-              <Route path="/cart" element={<CartScreen/>}/>
+              <Route path="/cart" element={<CartScreen user={user} />}/>
               <Route path="/search" element={<SearchScreen/>}/>
               <Route path="/profile" element={<ProfileScreen user={user}/>}/>
               <Route path="/product/:id" element={<ProductDetailsScreen user={user}/>}/>
 
           </Route>
-          <Route path="/login" element={<LoginScreen />}/>
+          <Route path="/login" element={<LoginScreen user={user} />}/>
           <Route path="*" element={<Navigate to='/'/>}/>
           
         </Routes>
